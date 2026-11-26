@@ -44,6 +44,6 @@ public class AbstractContainerScreenMixin {
     @Inject(method = "extractSlots", at = @At("TAIL"))
     private void onDrawSlots(GuiGraphicsExtractor graphics, int mouseX, int mouseY, CallbackInfo ci) {
         if (Events.RENDER_SCREEN.getListeners().isEmpty()) return;
-        Events.RENDER_SCREEN.invoke(listener -> listener.onRenderScreen(graphics, CLIENT.screen, ScreenUtils.title, ScreenUtils.slots));
+        Events.RENDER_SCREEN.invoke(listener -> listener.onRenderScreen(graphics, CLIENT.gui.screen(), ScreenUtils.title, ScreenUtils.slots));
     }
 }

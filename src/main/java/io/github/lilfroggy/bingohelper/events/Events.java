@@ -38,7 +38,6 @@ public class Events {
     // Render
 
     public static final EventHandler<RenderHudEvent> RENDER_HUD = new EventHandler<>();
-    public static final EventHandler<RenderWorldEvent> RENDER_WORLD = new EventHandler<>();
     public static final EventHandler<RenderSlotEvent> RENDER_SLOT = new EventHandler<>();
     public static final EventHandler<RenderScreenEvent> RENDER_SCREEN = new EventHandler<>();
 

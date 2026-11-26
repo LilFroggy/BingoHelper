@@ -59,7 +59,7 @@ public class SupercraftUtils {
     }
     
     public static boolean isCorrectScreen(NonNullList<Slot> slots, String desiredId) {
-        if (!(CLIENT.screen instanceof ContainerScreen screen)) return false;
+        if (!(CLIENT.gui.screen() instanceof ContainerScreen screen)) return false;
         if (slots.size() < NEXT_PAGE_INDEX) return false;
         ItemStack outputItem = slots.get(OUTPUT_ITEM_INDEX).getItem();
         String outputId = ItemUtils.getId(outputItem);

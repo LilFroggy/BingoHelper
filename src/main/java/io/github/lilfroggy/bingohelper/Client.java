@@ -22,7 +22,6 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallba
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLevelEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -50,10 +49,6 @@ public class Client implements ClientModInitializer {
 
         ClientLevelEvents.AFTER_CLIENT_LEVEL_CHANGE.register((Minecraft client, ClientLevel world) -> {
             Events.CHANGE_WORLD.invoke(listener -> listener.onWorldChange(client, world));
-        });
-
-        LevelRenderEvents.END_MAIN.register(context -> {
-            Events.RENDER_WORLD.invoke(listener -> listener.onRenderWorld(context.poseStack(), context.bufferSource(), context));
         });
 
         HudElementRegistry.addLast(BingoHelper.id("hud"), (context, tickCounter) -> {

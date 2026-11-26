@@ -2,7 +2,7 @@ package io.github.lilfroggy.bingohelper.util;
 
 import java.net.URI;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.Hud;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
@@ -72,7 +72,7 @@ public class ChatLib {
         final Component FINAL = withPrefix ? Component.literal(BingoHelper.PREFIX).append(message) : message;
 
         try {
-            CLIENT.schedule(() -> CLIENT.gui.getChat().addClientSystemMessage(FINAL));
+            CLIENT.schedule(() -> CLIENT.gui.hud.getChat().addClientSystemMessage(FINAL));
         } catch (Exception e) {
             Logger.error("Error sending chat message", e, true);
         }
@@ -98,7 +98,7 @@ public class ChatLib {
      * @param fadeOut Fade out time in ticks
      */
     public static void showTitle(String title, String subtitle, int fadeIn, int stay, int fadeOut) {
-        if (!(CLIENT.gui instanceof Gui hud)) return;
+        if (!(CLIENT.gui.hud instanceof Hud hud)) return;
 
         hud.setTimes(fadeIn, stay, fadeOut);
     

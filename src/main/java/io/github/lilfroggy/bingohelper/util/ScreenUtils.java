@@ -27,7 +27,7 @@ public class ScreenUtils {
     }
 
     public static void updateTitle() {
-        title = CLIENT.screen != null ? CLIENT.screen.getTitle().getString() : ""; 
+        title = CLIENT.gui.screen() != null ? CLIENT.gui.screen().getTitle().getString() : ""; 
     }
 
     public static void updateSlots() {

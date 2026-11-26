@@ -69,7 +69,7 @@ dependencies {
 	// Vigilance
 
 	shadowImpl("gg.essential:vigilance:${project.vigilance_version}")
-	shadowModImpl("gg.essential:universalcraft-26.1-fabric:${project.universalcraft_version}") {
+	shadowModImpl("gg.essential:universalcraft-26.2-fabric:${project.universalcraft_version}") {
         exclude(group: "net.fabricmc")
 		exclude(group: "org.jetbrains.kotlin")
     }
