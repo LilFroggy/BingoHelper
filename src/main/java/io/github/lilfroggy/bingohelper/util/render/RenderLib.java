@@ -4,10 +4,14 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import io.github.lilfroggy.bingohelper.util.ChatLib;
+import io.github.lilfroggy.bingohelper.util.EntityUtils;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.gizmos.GizmoStyle;
 import net.minecraft.gizmos.Gizmos;
 import net.minecraft.network.chat.Component;
@@ -18,6 +22,7 @@ import net.minecraft.world.phys.Vec3;
 
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
+import org.joml.Vector3fc;
 
 public class RenderLib {
     private static final float LINE_THICKNESS = 3.0f;
@@ -107,19 +112,38 @@ public class RenderLib {
         matrices.popPose();
     }
 
-    public static void renderLineFromCursor(LevelRenderContext context, Vec3 pos, int color) {
-        renderLineFromCursor(context, pos.x, pos.y, pos.z, color, LINE_THICKNESS);
+    public static float[] toFloats(int argb) {
+        float r = ((argb >> 16) & 0xFF) / 255f;
+        float g = ((argb >> 8) & 0xFF) / 255f;
+        float b = (argb & 0xFF) / 255f;
+        float a = ((argb >> 24) & 0xFF) / 255f;
+        return new float[]{r, g, b, a};
     }
 
-    public static void renderLineFromCursor(LevelRenderContext context, Vec3 pos, int color, float width) {
-        renderLineFromCursor(context, pos.x, pos.y, pos.z, color, width);
+    public static void renderLineFromCursor(LevelRenderContext context, PoseStack.Pose pose,
+        VertexConsumer consumer, double x, double y, double z, int color) {
+        Camera camera = Minecraft.getInstance().gameRenderer.mainCamera();
+        Vec3 camPos = camera.position();
+        Vector3fc fwd = camera.forwardVector();
+
+        // Camera-relative: the camera sits at the origin
+        Vec3 start = new Vec3(fwd.x() * 0.2, fwd.y() * 0.2, fwd.z() * 0.2);
+        Vec3 end = new Vec3(x - camPos.x, y - camPos.y, z - camPos.z);
+        Vec3 dir = end.subtract(start);
+        Vec3 n = dir.normalize();
+
+        float[] c = toFloats(color);
+        Matrix4f m = pose.pose();
+        consumer.addVertex(m, (float) start.x, (float) start.y, (float) start.z)
+        .setColor(c[0], c[1], c[2], c[3]).setLineWidth(LINE_THICKNESS)
+        .setNormal((float) n.x, (float) n.y, (float) n.z);
+        consumer.addVertex(m, (float) end.x, (float) end.y, (float) end.z)
+        .setColor(c[0], c[1], c[2], c[3]).setLineWidth(LINE_THICKNESS)
+        .setNormal((float) n.x, (float) n.y, (float) n.z);
     }
 
-    public static void renderLineFromCursor(LevelRenderContext context, double x, double y, double z, int color, float width) {
-        Vec3 cameraPos = context.levelState().cameraRenderState.pos;
-        Vector3f lookAt = new Vector3f(0, 0, -1f).rotate(context.levelState().cameraRenderState.orientation);
-        Vec3 startPos = cameraPos.add(lookAt.x * 0.1, lookAt.y * 0.1, lookAt.z * 0.1);
-        Gizmos.line(startPos, new Vec3(x, y, z), color, width);
+    public static void renderLineFromCursor(LevelRenderContext context, PoseStack.Pose pose, VertexConsumer consumer, Vec3 pos, int color) {
+        renderLineFromCursor(context, pose, consumer, pos.x, pos.y, pos.z, color);
     }
 
     public static void renderOutline(AABB box, float[] rgba) {

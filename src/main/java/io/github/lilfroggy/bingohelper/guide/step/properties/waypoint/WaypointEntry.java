@@ -1,5 +1,8 @@
 package io.github.lilfroggy.bingohelper.guide.step.properties.waypoint;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+
 import io.github.lilfroggy.bingohelper.util.render.RenderLib;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 import net.minecraft.client.Minecraft;
@@ -51,17 +54,17 @@ public class WaypointEntry {
         RenderLib.renderText(context, text, center, scale);
     }
 
-    public void renderLine(LevelRenderContext context) {
-        renderLine(context, DEFAULT_LINE_COLOR);
+    public void renderLine(LevelRenderContext context, PoseStack.Pose pose, VertexConsumer consumer) {
+        renderLine(context, pose, consumer, DEFAULT_LINE_COLOR);
     }
 
-    public void renderLine(LevelRenderContext context, int color) {
-        RenderLib.renderLineFromCursor(context, center, color);
+    public void renderLine(LevelRenderContext context, PoseStack.Pose pose, VertexConsumer consumer, int color) {
+        RenderLib.renderLineFromCursor(context, pose, consumer, center, color);
     }
 
-    public void render(LevelRenderContext context) {
+    public void render(LevelRenderContext context, PoseStack.Pose pose, VertexConsumer consumer) {
         renderBox();
-        renderLine(context);
+        renderLine(context, pose, consumer);
         renderText(context);
     }
 

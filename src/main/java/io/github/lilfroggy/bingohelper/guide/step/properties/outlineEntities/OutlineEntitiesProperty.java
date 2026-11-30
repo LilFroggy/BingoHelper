@@ -36,17 +36,17 @@ public class OutlineEntitiesProperty extends EntityPredicate implements ClientTi
     }
 
     @Override
-    public void render(LevelRenderContext context, PoseStack matrixStack, VertexConsumer consumer) {
+    public void render(LevelRenderContext context, PoseStack.Pose pose, VertexConsumer consumer) {
         switch (super.line()) {
             case NONE: return;
-            case NEAREST: renderLine(context, getClosest());
-            case ALL: super.getMatches().forEach(entity -> renderLine(context, entity));
+            case NEAREST: renderLine(context, pose, consumer, getClosest());
+            case ALL: super.getMatches().forEach(entity -> renderLine(context, pose, consumer, entity));
         }
     }
 
-    private void renderLine(LevelRenderContext context, Entity entity) {
+    private void renderLine(LevelRenderContext context, PoseStack.Pose pose, VertexConsumer consumer, Entity entity) {
         if (entity == null) return;
-        RenderLib.renderLineFromCursor(context, EntityUtils.getEntityMid(entity), DEFAULT_LINE_COLOR);
+        RenderLib.renderLineFromCursor(context, pose, consumer, EntityUtils.getEntityMid(entity), DEFAULT_LINE_COLOR);
     }
 
     @Override

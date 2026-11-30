@@ -70,10 +70,10 @@ public class PuzzlerSolver {
         tracePos = null;
     }
 
-    public static void render(LevelRenderContext context, PoseStack matrixStack, VertexConsumer consumer) {
+    public static void render(LevelRenderContext context, PoseStack.Pose pose, VertexConsumer consumer) {
         if (solution == null || tracePos == null) return;
         RenderLib.renderFilledAndOutline(AABB.unitCubeFromLowerCorner(solution), SOLUTION_OUTLINE_COLOR, SOLUTION_FILL_COLOR);
-        RenderLib.renderLineFromCursor(context, tracePos, RenderLib.MINECRAFT_GREEN);
+        RenderLib.renderLineFromCursor(context, pose, consumer, tracePos, RenderLib.MINECRAFT_GREEN);
     }
 
     public static void onWorldChange(Minecraft client, ClientLevel world) {

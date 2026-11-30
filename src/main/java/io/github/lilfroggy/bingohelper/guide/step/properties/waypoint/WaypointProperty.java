@@ -57,7 +57,7 @@ public class WaypointProperty implements RenderingEvent {
     }
 
     @Override
-    public void render(LevelRenderContext context, PoseStack matrixStack, VertexConsumer consumer) {
+    public void render(LevelRenderContext context, PoseStack.Pose pose, VertexConsumer consumer) {
         WaypointEntry entry = current();
         if (entry.isWithinRadius()) return;
 
@@ -65,7 +65,7 @@ public class WaypointProperty implements RenderingEvent {
             return;
         }
 
-        entry.render(context);
+        entry.render(context, pose, consumer);
     }
 
     @Override
