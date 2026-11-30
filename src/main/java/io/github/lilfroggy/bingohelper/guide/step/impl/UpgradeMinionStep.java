@@ -70,7 +70,7 @@ public class UpgradeMinionStep extends Step implements ClientTickEndEvent, Click
 
     @Override
     public void onClickSlot(Slot slot, int slotIndex, int button, ContainerInput actionType, CallbackInfo ci) {
-        if (!SupercraftUtils.craftedDesiredItem(ScreenUtils.slots.CONTAINER, desiredId, slotIndex)) setDesiredLevel(desiredLevel + 1);
+        if (SupercraftUtils.craftedDesiredItem(ScreenUtils.slots.CONTAINER, desiredId, slotIndex)) setDesiredLevel(desiredLevel + 1);
     }
 
     @Override

@@ -29,7 +29,7 @@ public class SupercraftUtils {
     }
 
     public static boolean craftedDesiredItem(NonNullList<Slot> slots, String desiredId, int clickedIndex) {
-        if (isCorrectScreen(slots, desiredId)) return false;
+        if (!isCorrectScreen(slots, desiredId)) return false;
         if (clickedIndex != SUPERCRAFT_BUTTON_INDEX) return false;
         if (getCraftState(slots) != CraftState.READY) return false;
         return true;
