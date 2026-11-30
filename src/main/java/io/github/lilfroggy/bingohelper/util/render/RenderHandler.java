@@ -5,7 +5,6 @@ import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
-import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
